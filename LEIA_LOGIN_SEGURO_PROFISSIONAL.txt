@@ -1,0 +1,38 @@
+LOGIN SEGURO PROFISSIONAL - RAILWAY
+
+Esta versão usa ADMIN_PASSWORD_HASH em vez de senha aberta.
+
+1) Escolha uma senha forte. Exemplo: LojaMP@2026#Segura!
+
+2) No computador, dentro da pasta do projeto, rode:
+   npm install
+   node scripts/gerar-senha-hash.js "LojaMP@2026#Segura!"
+
+3) Copie o resultado que começa com $2a$ ou $2b$.
+
+4) No Railway > Variables, configure:
+   ADMIN_USER=produtor
+   ADMIN_PASSWORD_HASH=HASH_GERADO
+   SESSION_SECRET=uma_chave_grande_aleatoria
+   LICENSE_SECRET=outra_chave_grande_aleatoria
+   DB_PATH=/data/loja-system.sqlite
+   NODE_ENV=production
+   PORT=8080
+
+5) Apague ADMIN_PASSWORD antigo, se existir.
+
+6) Faça Redeploy.
+
+7) Login do produtor:
+   /admin-login.html
+   Usuário: produtor
+   Senha: a senha forte que você escolheu antes de gerar o hash.
+
+Segurança aplicada:
+- senha do produtor por hash bcrypt
+- sessão com cookie httpOnly
+- rate limit contra tentativa de senha
+- logout com limpeza de cookie
+- APIs do painel protegidas
+- senha de loja/cliente continua salva como hash no banco
+- banco usa /data automaticamente no Railway
